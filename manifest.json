@@ -1,11 +1,11 @@
 {
-    "name": "الايمان للشحن",
-    "short_name": "الايمان للشحن",
+    "name": "Al Eman Express",
+    "short_name": "Al Eman Express",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#0E8A5F",
-    "description": "الايمان للشحن",
+    "theme_color": "#1F4E96",
+    "description": "Al Eman Express",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

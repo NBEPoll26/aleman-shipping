@@ -334,7 +334,7 @@
         },
         {
           "label": "Edit shipment data",
-          "does": "Name, phone, address, content, pieces, product price and comment. Admin and company always; the merchant only before the courier picks it up. Not the courier."
+          "does": "Name, phone, address, content, pieces, product price and comment. Admin and company can always edit. A merchant cannot edit directly: they tap 'Request an edit' before the courier picks it up, and the company approves or rejects it ('Edit requests' page). Not the courier."
         },
         {
           "label": "Edit delivery price (company only)",
@@ -637,6 +637,40 @@
           "label": "Request status (open / done / rejected)",
           "does": "The company closes it with \"done\" or \"rejected\" and the merchant is notified."
         }
+      ]
+    },
+    {
+      "id": "edit-requests",
+      "route": "/{area}/edit-requests",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Shipment edit requests",
+      "purpose": "A merchant cannot edit a shipment themselves after registering it, so prices cannot change without the company knowing. To change something they send a request, and the company approves (the edit is applied) or rejects.",
+      "buttons": [
+        {
+          "label": "Request an edit (merchant)",
+          "does": "From the shipment details and before the courier picks it up: change the name, phone, address, content, pieces or price, add a note if you want, and send the request."
+        },
+        {
+          "label": "Approve (company)",
+          "does": "Applies the edit to the shipment right away, and the delivery price is worked out from the company price list. The merchant is notified."
+        },
+        {
+          "label": "Reject (company)",
+          "does": "The shipment stays as it is, and you can write a reason that reaches the merchant."
+        },
+        {
+          "label": "Cancel the request (merchant)",
+          "does": "If nobody has replied to it yet."
+        }
+      ],
+      "tips": [
+        "Only one pending request per shipment.",
+        "Approving needs the \"Follow requests\" permission, and branch staff only see requests for their own branch shipments.",
+        "After the courier picks the shipment up the merchant cannot request an edit: contact the company."
       ]
     },
     {
@@ -1155,7 +1189,7 @@
       {
         "icon": "add_box",
         "title": "Register a new shipment",
-        "body": "Type the customer's details and pick the governorate and area from the search. The delivery price is worked out from your company's price list, you don't type it. You can also upload many shipments at once from Excel."
+        "body": "Type the customer's details and pick the governorate and area from the search. The delivery price is worked out from your company's price list, you don't type it. You can also upload many shipments at once from Excel. If you want to change something after registering, send an edit request to the company and it approves."
       },
       {
         "icon": "notifications",
