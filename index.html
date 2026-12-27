@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/aleman-shipping/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="الايمان للشحن">
+  <meta name="theme-color" content="#0E8A5F">
+  <!-- shared = نسخة واحدة لكل الشركات (الهوية بتتلبّس وقت التشغيل). tool/brand_web.py بيحوّلها لـ company في بناء مخصوص لشركة -->
+  <meta name="brand-mode" content="company">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="الايمان للشحن">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>الايمان للشحن</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // نسخة الويب واحدة لكل الشركات: الرابط هو اللي بيحدد الشركة (aleman.موقعك.com أو ?company=aleman).
+    // قبل ما التطبيق يحمّل بنخفي اسم المنصة من عنوان التبويب لو الرابط شكله شركة.
+    (function () {
+      var slug = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+      var reserved = ['www', 'app', 'admin', 'api', 'web', 'platform', 'localhost'];
+      var host = location.hostname.toLowerCase();
+      var labels = host.split('.');
+      var param = (new URLSearchParams(location.search).get('company') || '').toLowerCase();
+      var sub = labels.length >= 2 && !/^[0-9.]+$/.test(host) && slug.test(labels[0]) && reserved.indexOf(labels[0]) < 0 &&
+        (labels.length >= 3 || labels[1] === 'localhost') ? labels[0] : null;
+      var guess = slug.test(param) ? param : sub;
+      var mode = document.querySelector('meta[name="brand-mode"]');
+      if (guess && mode && mode.getAttribute('content') === 'shared') document.title = '';
+    })();
+
+    // بيتنادى من التطبيق بعد ما هوية الشركة تتحمّل: عنوان وأيقونة ولون ومانيفست. بناء الشركة المخصوص متلبّس أصلاً.
+    window.__applyBrand = function (name, color, icon) {
+      try {
+        if (name) document.title = name;
+        var mode = document.querySelector('meta[name="brand-mode"]');
+        if (!mode || mode.getAttribute('content') !== 'shared') return;
+        var setMeta = function (n, v) {
+          var m = document.querySelector('meta[name="' + n + '"]');
+          if (m && v) m.setAttribute('content', v);
+        };
+        setMeta('apple-mobile-web-app-title', name);
+        setMeta('description', name);
+        setMeta('theme-color', color);
+        var abs = icon ? new URL(icon, document.baseURI).href : '';
+        if (abs) {
+          var fav = document.querySelector('link[rel="icon"]');
+          if (fav) fav.href = abs;
+          var touch = document.querySelector('link[rel="apple-touch-icon"]');
+          if (touch) touch.href = abs;
+        }
+        var link = document.querySelector('link[rel="manifest"]');
+        if (link && name) {
+          var manifest = {
+            name: name, short_name: name, description: name, display: 'standalone',
+            start_url: location.origin + location.pathname + location.search,
+            background_color: '#FFFFFF', theme_color: color || '#1F7F8C',
+            icons: abs ? [{ src: abs, sizes: '512x512', type: 'image/png' }] : []
+          };
+          link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        }
+      } catch (e) { /* مش مهم */ }
+    };
+  </script>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

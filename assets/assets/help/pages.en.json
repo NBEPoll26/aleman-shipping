@@ -1,0 +1,1260 @@
+{
+  "version": 1,
+  "lang": "en",
+  "note": "Help content for every page, translated from pages.ar.json (same ids, routes and roles). Shown by the ? button on every page.",
+  "areas": {
+    "admin": "Platform admin",
+    "company": "Shipping company (owner and staff)",
+    "courier": "Courier",
+    "merchant": "Merchant"
+  },
+  "roles": {
+    "admin": "Platform admin: sees all companies, manages subscriptions and assigns new merchants. Does not create shipments.",
+    "company_owner": "Company owner: runs the whole company (branches, prices, permissions, accounts and settings).",
+    "company_staff": "Branch staff: works on the shipments of their branch according to the permissions the owner gives them.",
+    "courier": "Courier: picks up shipments from merchants, delivers them to customers and collects the amounts.",
+    "merchant": "Merchant: registers and follows their shipments and sees their transactions and account with the company."
+  },
+  "pages": [
+    {
+      "id": "sign-in",
+      "route": "/sign-in",
+      "roles": [
+        "all"
+      ],
+      "title": "Sign in",
+      "purpose": "Sign in with the account your shipping company created for you. There is no public sign-up.",
+      "buttons": [
+        {
+          "label": "Username + password",
+          "does": "Type what your shipping company sent you. The platform admin types the full email."
+        },
+        {
+          "label": "Show / hide password",
+          "does": "To check you typed it correctly."
+        },
+        {
+          "label": "Sign in",
+          "does": "Takes you to the home page of your role."
+        },
+        {
+          "label": "English / Arabic",
+          "does": "Changes the language of the screen."
+        }
+      ],
+      "tips": [
+        "If you forgot your password, ask the company (or the company owner) for a \"new password\" from the Accounts page.",
+        "If you see \"Account suspended\" or \"Company subscription ended\", contact the company.",
+        "If you sign in from a general app or site that is not your company's, type username@company-code (for example karim@aleman). In your company's own app and site, type the username only."
+      ]
+    },
+    {
+      "id": "first-login",
+      "route": "/first-login",
+      "roles": [
+        "all"
+      ],
+      "title": "First sign-in",
+      "purpose": "The first time you sign in you must replace the temporary password and enter your email.",
+      "buttons": [
+        {
+          "label": "New password + repeat",
+          "does": "At least 8 characters, and both must match."
+        },
+        {
+          "label": "Email",
+          "does": "Your personal email. It is used to recover the account."
+        },
+        {
+          "label": "Save",
+          "does": "Saves and signs you in."
+        },
+        {
+          "label": "Sign out",
+          "does": "Goes back to the sign-in screen without finishing."
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "route": "/{area}",
+      "roles": [
+        "admin",
+        "company_owner",
+        "company_staff",
+        "merchant"
+      ],
+      "title": "Home (dashboard)",
+      "purpose": "A summary of the work in the period you choose, and the things that need your attention.",
+      "buttons": [
+        {
+          "label": "Period (today / 7 days / 30 days / 90 days)",
+          "does": "Changes all numbers and the chart to that period, compared with the period before it."
+        },
+        {
+          "label": "Number cards",
+          "does": "Shipments, delivered, delivery success rate, returned. The arrow shows whether it went up or down compared with the previous period."
+        },
+        {
+          "label": "Shipments in progress now",
+          "does": "Shipments that are not finished yet. Tap one to open its details."
+        },
+        {
+          "label": "Shipment movement",
+          "does": "A chart of new shipments versus finished ones for each day."
+        },
+        {
+          "label": "Needs attention / awaiting approval / support / finances",
+          "does": "Cards that take you straight to the right list (failed deliveries, shipments awaiting confirmation, requests, complaints, transactions)."
+        },
+        {
+          "label": "Needs you now",
+          "does": "A task list: merchants waiting to be assigned, orders waiting for confirmation, failed deliveries, requests and complaints, a subscription about to end."
+        },
+        {
+          "label": "Shipping companies ranking (admin)",
+          "does": "Ranks the companies by delivery rate and low returns over the last 30 days."
+        },
+        {
+          "label": "Notifications bell",
+          "does": "Opens the Notifications page (the red number is the unread count)."
+        },
+        {
+          "label": "My account icon",
+          "does": "Opens your details and password change."
+        },
+        {
+          "label": "New shipment (+)",
+          "does": "For merchants and the company: opens the create-shipment screen."
+        }
+      ],
+      "tips": [
+        "On the web, the green \"New shipment\" button is in the top bar.",
+        "The company owner sees a warning when the subscription is about to end."
+      ]
+    },
+    {
+      "id": "courier-home",
+      "route": "/courier",
+      "roles": [
+        "courier"
+      ],
+      "title": "Home (courier)",
+      "purpose": "Today's work: what you will pick up, what you will deliver, and the money you hold.",
+      "buttons": [
+        {
+          "label": "Scan waybill",
+          "does": "Opens the camera to scan the shipment QR and record a pickup or a delivery in a second."
+        },
+        {
+          "label": "To pick up / to deliver / delivered",
+          "does": "Counters of shipments at each stage."
+        },
+        {
+          "label": "Collected with you",
+          "does": "The total money you collected and have not yet handed to the company (your custody). Details are on \"My custody\" under More."
+        },
+        {
+          "label": "Next stops",
+          "does": "Your shipments in order. Each one has call, WhatsApp, map and the amount to collect."
+        }
+      ],
+      "tips": [
+        "If the list is empty: scan a waybill to pick up a shipment."
+      ]
+    },
+    {
+      "id": "shipments",
+      "route": "/{area}/shipments",
+      "roles": [
+        "all"
+      ],
+      "title": "Shipments",
+      "purpose": "All the shipments that concern you, with search, filters, export and printing.",
+      "buttons": [
+        {
+          "label": "Search",
+          "does": "By shipment number, phone or recipient name."
+        },
+        {
+          "label": "Filter panel (on the right on the web)",
+          "does": "Period (day / month / year / custom), merchant, status (with the count of each status), governorate."
+        },
+        {
+          "label": "Clear filters",
+          "does": "Shows when a filter is on, and brings back all shipments."
+        },
+        {
+          "label": "Export (Excel / PDF)",
+          "does": "Downloads the shipments shown with the current filters."
+        },
+        {
+          "label": "Import shipments from Excel",
+          "does": "For merchants and the company: upload many shipments at once."
+        },
+        {
+          "label": "Selection boxes + print waybills (web)",
+          "does": "Tick several shipments (or the select-all box) and a bar \"N shipments selected\" appears with \"Print waybills\", which prepares all waybills in one PDF. Changing a filter clears the selection."
+        },
+        {
+          "label": "Load more",
+          "does": "Fetches the next page of shipments."
+        },
+        {
+          "label": "Tap a shipment",
+          "does": "Opens its details."
+        }
+      ]
+    },
+    {
+      "id": "shipment-new",
+      "route": "/{area}/shipments/new",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "New shipment",
+      "purpose": "Register a shipment. The delivery price is calculated from the company price list and nobody types it.",
+      "buttons": [
+        {
+          "label": "Merchant (company only)",
+          "does": "Pick the merchant who owns the shipment. Merchants do not see this field."
+        },
+        {
+          "label": "Store / page",
+          "does": "Pick the merchant's store. The waybill is printed with its name."
+        },
+        {
+          "label": "Governorate and area",
+          "does": "Search by typing. Both are required. The price is calculated after you pick them."
+        },
+        {
+          "label": "Product price",
+          "does": "The price of the goods. Total due from the customer = product price + delivery price."
+        },
+        {
+          "label": "Collect the amount from the customer",
+          "does": "Turn it on if the courier will collect. If you turn it off it means \"prepaid, nothing to collect\"."
+        },
+        {
+          "label": "Customer may open the parcel",
+          "does": "Printed on the waybill so the courier knows."
+        },
+        {
+          "label": "Parcel content / pieces / reference number / comment",
+          "does": "All optional (pieces from 1 to 1000). The comment is printed on the waybill."
+        },
+        {
+          "label": "Sender and recipient",
+          "does": "Name, phone and address for each, and an optional second phone for the recipient. The courier picks the parcel up from the sender address."
+        },
+        {
+          "label": "Next / Back (mobile)",
+          "does": "The screen has 4 steps: shipment data, parcel, sender, recipient."
+        },
+        {
+          "label": "Save shipment",
+          "does": "Registers the shipment and opens its details. On the web it is one page with two columns and a single save button with the total."
+        }
+      ],
+      "tips": [
+        "If you see \"Delivery price is not set for this place\", the company has not set a price for that governorate yet: contact it.",
+        "If you see \"The company reached its monthly limit\", the subscription needs a higher shipment limit."
+      ]
+    },
+    {
+      "id": "shipments-import",
+      "route": "/{area}/shipments/import",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Import shipments from Excel",
+      "purpose": "Upload a file with many shipments. It is reviewed before anything is saved.",
+      "buttons": [
+        {
+          "label": "Merchant (company)",
+          "does": "Pick the merchant who owns the shipments."
+        },
+        {
+          "label": "Choose the Excel file",
+          "does": "Columns in order: No., name, store, governorate, address, phone, phone 2, price, notes (area and reference number are optional). The price in the file is the total to collect including delivery."
+        },
+        {
+          "label": "Summary \"N valid of M\"",
+          "does": "Every row is marked valid or with its reason: missing name, wrong phone, missing address, unknown governorate, not covered by the company, wrong price, no delivery price for the place, price lower than the delivery price."
+        },
+        {
+          "label": "Cover these governorates (company owner only)",
+          "does": "If some rows are in governorates the company does not cover: type one delivery price and they are all added, and the rows are checked again. Staff and merchants ask the company owner."
+        },
+        {
+          "label": "Import N shipments",
+          "does": "Saves only the valid rows. Wrong rows stay with their reason and are not saved."
+        }
+      ],
+      "tips": [
+        "A store that does not exist is added as a new store for the merchant."
+      ]
+    },
+    {
+      "id": "shipment-detail",
+      "route": "/{area}/shipments/{id}",
+      "roles": [
+        "all"
+      ],
+      "title": "Shipment details",
+      "purpose": "Everything about the shipment: data, amounts, track, and actions depending on your role.",
+      "buttons": [
+        {
+          "label": "Waybill (top)",
+          "does": "Opens the waybill for printing."
+        },
+        {
+          "label": "Actions (status buttons)",
+          "does": "The buttons you see are the ones allowed for your role and permissions right now (see the shipment lifecycle). If none: \"No action is available to you on this shipment right now\"."
+        },
+        {
+          "label": "Call / WhatsApp / Map",
+          "does": "Call the recipient or open the address on Google Maps."
+        },
+        {
+          "label": "Delivery code",
+          "does": "A 4-digit code you send to the customer (button \"Send to the customer on WhatsApp\") and the customer gives it to the courier at delivery. The courier cannot see it."
+        },
+        {
+          "label": "Shipment chat",
+          "does": "Opens a private chat for this shipment between the parties."
+        },
+        {
+          "label": "Copy tracking link",
+          "does": "A link you send the customer to follow the shipment without signing in. Not shown to the courier."
+        },
+        {
+          "label": "Edit shipment data",
+          "does": "Name, phone, address, content, pieces, product price and comment. Admin and company always; the merchant only before the courier picks it up. Not the courier."
+        },
+        {
+          "label": "Edit delivery price (company only)",
+          "does": "Changes the price of one shipment. You must write a reason and the change is logged. Merchants cannot edit it."
+        },
+        {
+          "label": "Hand over to the partner company",
+          "does": "If the shipment governorate is delivered by a partner company: hands it over. It cannot be undone. After that it shows \"With the partner\" and you cannot change its status until it comes back to you."
+        },
+        {
+          "label": "Shipment track",
+          "does": "Every movement: when, by whom and the reason."
+        }
+      ],
+      "tips": [
+        "Amounts are records only: the app never moves money."
+      ]
+    },
+    {
+      "id": "waybill",
+      "route": "/{area}/shipments/{id}/waybill",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff",
+        "admin"
+      ],
+      "title": "Waybill",
+      "purpose": "The 10×10 cm shipment sticker: QR, barcode, company logo, store name and all delivery details.",
+      "buttons": [
+        {
+          "label": "Print or save PDF",
+          "does": "Opens printing or saves a PDF the size of the sticker."
+        }
+      ],
+      "tips": [
+        "The QR is what the courier scans."
+      ]
+    },
+    {
+      "id": "scan",
+      "route": "/{area}/scan",
+      "roles": [
+        "courier",
+        "company_owner",
+        "company_staff",
+        "merchant"
+      ],
+      "title": "Scan waybill",
+      "purpose": "Open a shipment quickly from its QR and record the pickup or delivery.",
+      "buttons": [
+        {
+          "label": "Camera (Android app)",
+          "does": "Point the camera at the QR on the waybill."
+        },
+        {
+          "label": "Or type the shipment number + search",
+          "does": "On the web or when the camera is not available: type the shipment number (the one starting with OZX)."
+        },
+        {
+          "label": "Available actions",
+          "does": "After reading, the shipment status and the buttons for what you can do appear."
+        },
+        {
+          "label": "Another shipment",
+          "does": "Takes you back to scanning again."
+        }
+      ],
+      "tips": [
+        "If you see \"The shipment is with courier so-and-so\", another courier holds it.",
+        "If you see \"No shipment with this number, or you are not allowed to see it\", the number is wrong or the shipment is not in your branch."
+      ]
+    },
+    {
+      "id": "transactions",
+      "route": "/{area}/transactions",
+      "roles": [
+        "admin",
+        "company_owner",
+        "company_staff",
+        "merchant"
+      ],
+      "title": "Transactions",
+      "purpose": "A summary of the shipments and recorded amounts for the period (by shipment creation date).",
+      "buttons": [
+        {
+          "label": "Period (day / month / year / custom / all) and previous / next",
+          "does": "Sets the period the numbers are about."
+        },
+        {
+          "label": "All merchants (company)",
+          "does": "Filter by one merchant."
+        },
+        {
+          "label": "Status tabs (all / delivered / returned / cancelled / in progress)",
+          "does": "Filter the shipments below."
+        },
+        {
+          "label": "Numbers",
+          "does": "Total recorded amounts, what was collected from customers, shipping fees, and the net (for the merchant or for you)."
+        },
+        {
+          "label": "By merchant",
+          "does": "A table with each merchant: shipments, recorded and collected."
+        },
+        {
+          "label": "Export (Excel / PDF)",
+          "does": "Downloads the transactions for the period."
+        }
+      ],
+      "tips": [
+        "If the numbers cover only the latest N shipments you will see a notice \"Numbers for the latest N shipments only\"."
+      ]
+    },
+    {
+      "id": "more",
+      "route": "/{area}/more",
+      "roles": [
+        "all"
+      ],
+      "title": "More",
+      "purpose": "The rest of the pages for your role, and the app settings.",
+      "buttons": [
+        {
+          "label": "Pages list",
+          "does": "All the pages that are yours (accounts, requests, complaints, prices...). On the web they are spread over the side menu."
+        },
+        {
+          "label": "Language",
+          "does": "Arabic / English."
+        },
+        {
+          "label": "Dark mode",
+          "does": "Switches between the light and dark look."
+        },
+        {
+          "label": "Fingerprint or face lock (mobile only)",
+          "does": "The app asks for your fingerprint when you open it. You must have it set up in the phone settings."
+        },
+        {
+          "label": "Sign out",
+          "does": "Signs you out and removes your device from your account notifications."
+        },
+        {
+          "label": "N days left in the subscription",
+          "does": "Shown to the company owner."
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "route": "/{area}/profile",
+      "roles": [
+        "all"
+      ],
+      "title": "My account",
+      "purpose": "Your details and password change.",
+      "buttons": [
+        {
+          "label": "Name",
+          "does": "Fixed. It cannot be changed from the app."
+        },
+        {
+          "label": "Phone + save",
+          "does": "Edit your number."
+        },
+        {
+          "label": "Change password",
+          "does": "Type the current one and the new one twice (at least 8 characters)."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "route": "/{area}/notifications",
+      "roles": [
+        "all"
+      ],
+      "title": "Notifications",
+      "purpose": "Everything that concerns you: shipment status changes, messages, requests, complaints, new merchants.",
+      "buttons": [
+        {
+          "label": "\"Turn on notifications\" card (web)",
+          "does": "Lets the browser send you notifications while the site is not open. The browser requires you to tap it yourself."
+        },
+        {
+          "label": "Tap a notification",
+          "does": "Opens the shipment or page it is about."
+        },
+        {
+          "label": "Mark all as read",
+          "does": "Marks all notifications as read."
+        }
+      ],
+      "tips": [
+        "On Android the app asks for notification permission the first time you sign in.",
+        "After you sign out your device stops receiving your account notifications."
+      ]
+    },
+    {
+      "id": "push-health",
+      "route": "/{area}/push-health",
+      "roles": [
+        "admin",
+        "company_owner"
+      ],
+      "title": "Notification status",
+      "purpose": "Tells you whether instant notifications are working, and shows the reason if something is wrong.",
+      "buttons": [
+        {
+          "label": "Your device",
+          "does": "Shows whether notifications are on for the device you are using and registered with the server. If they are off you will find the turn-on button, or how to open them from the device settings."
+        },
+        {
+          "label": "Last 24 hours",
+          "does": "How many notifications were sent, how many are still waiting, and how many stopped after several attempts."
+        },
+        {
+          "label": "Registered devices",
+          "does": "How many devices are registered (Android and web), and how many users of each role turned notifications on. Someone with no registered device gets no instant notification, but still sees it inside the app."
+        },
+        {
+          "label": "Reason",
+          "does": "If something is wrong it appears in plain words, for example: the sending key has not been added yet."
+        },
+        {
+          "label": "Retry (admin)",
+          "does": "Resends the notifications that stopped in the last 24 hours, after you fix the reason."
+        }
+      ],
+      "tips": [
+        "The company owner sees the devices of the company only, and the admin sees the whole platform.",
+        "A notification that did not arrive instantly stays in the Notifications page, and a failed one is retried automatically several times."
+      ]
+    },
+    {
+      "id": "chats",
+      "route": "/{area}/chats",
+      "also": [
+        "/{area}/chats/{id}"
+      ],
+      "roles": [
+        "all"
+      ],
+      "title": "Chats",
+      "purpose": "A chat for each shipment between the merchant, the company and the courier.",
+      "buttons": [
+        {
+          "label": "Chats list",
+          "does": "Every shipment has a chat. Tap to open it."
+        },
+        {
+          "label": "Write a message + send",
+          "does": "It reaches the other side, who gets a notification."
+        }
+      ],
+      "tips": [
+        "The fastest way: from the shipment details tap \"Shipment chat\"."
+      ]
+    },
+    {
+      "id": "support",
+      "route": "/{area}/support",
+      "also": [
+        "/{area}/support/{id}"
+      ],
+      "roles": [
+        "all"
+      ],
+      "title": "Support",
+      "purpose": "Your chat with the platform team. The admin has an inbox of all chats.",
+      "buttons": [
+        {
+          "label": "Write a message + send",
+          "does": "The support team replies the same day."
+        },
+        {
+          "label": "I want to renew the subscription / I need a higher shipment limit",
+          "does": "Ready-made messages in one tap."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "route": "/{area}/requests",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff",
+        "admin"
+      ],
+      "title": "Requests (my requests for the merchant / merchant requests for the company)",
+      "purpose": "The merchant asks the company, and the company follows up.",
+      "buttons": [
+        {
+          "label": "New request (merchant)",
+          "does": "Type: pickup of shipments, packing supplies, or account settlement. Write the details and send."
+        },
+        {
+          "label": "Request status (open / done / rejected)",
+          "does": "The company closes it with \"done\" or \"rejected\" and the merchant is notified."
+        }
+      ]
+    },
+    {
+      "id": "complaints",
+      "route": "/{area}/complaints",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff",
+        "admin"
+      ],
+      "title": "Complaints",
+      "purpose": "Merchant complaints and the replies to them.",
+      "buttons": [
+        {
+          "label": "New complaint (merchant)",
+          "does": "Write the details. The shipment number is optional."
+        },
+        {
+          "label": "Reply (company)",
+          "does": "Write the reply: \"Reply and close the complaint\" closes it and sends the reply to the merchant."
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "route": "/{area}/confirm",
+      "roles": [
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Order confirmation",
+      "purpose": "If the company turned on \"confirm the order before pickup\": merchant shipments wait for a confirmation call.",
+      "buttons": [
+        {
+          "label": "Confirm",
+          "does": "The customer confirmed: the shipment becomes \"Awaiting pickup\"."
+        },
+        {
+          "label": "Customer does not answer",
+          "does": "Records an attempt (\"did not answer N times\")."
+        },
+        {
+          "label": "Postpone",
+          "does": "Records that the customer asked for a later time."
+        },
+        {
+          "label": "Cancelled",
+          "does": "The customer cancelled: the shipment is cancelled."
+        }
+      ],
+      "tips": [
+        "You need the \"Order confirmation\" permission."
+      ]
+    },
+    {
+      "id": "money",
+      "route": "/{area}/money",
+      "roles": [
+        "merchant",
+        "company_owner",
+        "company_staff",
+        "courier"
+      ],
+      "title": "Financial accounts (my custody for the courier)",
+      "purpose": "Recording custody, settlements and expenses. The app only records; nobody moves money from it.",
+      "buttons": [
+        {
+          "label": "Custody with me (courier)",
+          "does": "What you collected and have not handed over yet."
+        },
+        {
+          "label": "Custody with couriers + received (company)",
+          "does": "When a courier hands you the money, tap \"Received\" beside them."
+        },
+        {
+          "label": "Due to merchants + settle (company)",
+          "does": "You settle a merchant account after confirming: name, amount and number of shipments."
+        },
+        {
+          "label": "My account with the company (merchant)",
+          "does": "What the company owes you."
+        },
+        {
+          "label": "Previous settlements",
+          "does": "The settlement history."
+        },
+        {
+          "label": "New expense + expenses (company)",
+          "does": "Record an expense with a name and an amount. It shows fee income and the net after expenses (month / year / all)."
+        }
+      ],
+      "tips": [
+        "You need the \"View accounts\" permission."
+      ]
+    },
+    {
+      "id": "accounts",
+      "route": "/{area}/accounts",
+      "also": [
+        "/{area}/accounts/new",
+        "/admin/companies/{id}/accounts"
+      ],
+      "roles": [
+        "admin",
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Accounts",
+      "purpose": "Create and follow the accounts of the team and the merchants.",
+      "buttons": [
+        {
+          "label": "Role tabs + search",
+          "does": "By name or username."
+        },
+        {
+          "label": "New account",
+          "does": "The admin creates any role, the company owner creates staff, couriers and merchants, and staff (with the \"Manage couriers\" permission) create couriers only. The branch is required, and a merchant must be linked to a store (existing or new)."
+        },
+        {
+          "label": "New password",
+          "does": "Produces a temporary password shown only once: copy it or send it on WhatsApp right away. The account owner changes it at first sign-in."
+        },
+        {
+          "label": "Suspend / activate",
+          "does": "Suspending blocks the account from signing in and removes its notifications."
+        },
+        {
+          "label": "Account status (active / suspended / has not signed in yet)",
+          "does": "Tells you who really signed in."
+        }
+      ],
+      "tips": [
+        "Username: lowercase English letters, digits and . _ - (3 to 32 characters)."
+      ]
+    },
+    {
+      "id": "merchants",
+      "route": "/{area}/merchants",
+      "roles": [
+        "admin",
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Merchants",
+      "purpose": "Every merchant with this month's shipments, and what was recorded and collected from them.",
+      "buttons": [
+        {
+          "label": "Search by store name",
+          "does": "Searches the merchants. The \"Source\" column shows whether the merchant belongs to the company itself or came from OZOCompany."
+        },
+        {
+          "label": "New merchant",
+          "does": "Opens creating a merchant account."
+        },
+        {
+          "label": "Stores",
+          "does": "The merchant stores and pages."
+        },
+        {
+          "label": "Special prices",
+          "does": "A delivery price special to the merchant for each governorate. If empty the company price is used. (Price priority: merchant special, then area, then governorate.)"
+        },
+        {
+          "label": "Merchant shipments",
+          "does": "Opens the merchant's shipments."
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "route": "/merchant/stores",
+      "roles": [
+        "merchant"
+      ],
+      "title": "My stores",
+      "purpose": "A store or page for each brand you have, which you pick when you create a shipment.",
+      "buttons": [
+        {
+          "label": "Add store / edit",
+          "does": "Store name, phone (optional), pickup address (optional)."
+        }
+      ],
+      "tips": [
+        "A suspended store shows \"Suspended\"."
+      ]
+    },
+    {
+      "id": "leads",
+      "route": "/{area}/leads",
+      "roles": [
+        "admin",
+        "company_owner"
+      ],
+      "title": "Merchant assignment",
+      "purpose": "New merchants coming from the platform: the admin assigns them, and the company owner accepts or rejects.",
+      "buttons": [
+        {
+          "label": "New merchant (admin)",
+          "does": "Register a merchant: shop, name, phone, area, business type, shipment volume."
+        },
+        {
+          "label": "Send to a company (admin)",
+          "does": "Pick the company and the branch."
+        },
+        {
+          "label": "Accept / reject (company owner)",
+          "does": "\"Accept\" adds the merchant to your merchants."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "route": "/company/branches",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "Branches",
+      "purpose": "The company branches.",
+      "buttons": [
+        {
+          "label": "New branch / edit",
+          "does": "Name, governorate, city and phone."
+        },
+        {
+          "label": "Suspend / activate",
+          "does": "A suspended branch does not work."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "route": "/company/prices",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "Delivery prices",
+      "purpose": "The governorates you cover with the price of each one, and the areas with their prices.",
+      "buttons": [
+        {
+          "label": "Turn a governorate on",
+          "does": "You start covering it (a shipment cannot be made for a governorate that is not covered)."
+        },
+        {
+          "label": "Tap a governorate",
+          "does": "Type its delivery price."
+        },
+        {
+          "label": "Who delivers this governorate?",
+          "does": "Pick a partner company to deliver it for you, or \"No partner\"."
+        },
+        {
+          "label": "Add areas",
+          "does": "Write each area on its own line, with an optional single price. An area without a price takes the governorate price."
+        },
+        {
+          "label": "Area price",
+          "does": "Edit the price of an area."
+        },
+        {
+          "label": "Import areas from Excel",
+          "does": "Opens the import page."
+        }
+      ]
+    },
+    {
+      "id": "prices-import",
+      "route": "/company/prices/import",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "Import areas from Excel",
+      "purpose": "Upload the areas and their prices from a file.",
+      "buttons": [
+        {
+          "label": "Choose the Excel file",
+          "does": "Columns: governorate, area, price (price is optional)."
+        },
+        {
+          "label": "Summary",
+          "does": "N new · N price updates · N already there · N with a problem."
+        },
+        {
+          "label": "Cover these governorates",
+          "does": "If the file has governorates you do not cover: type one price and they are added."
+        },
+        {
+          "label": "Apply N changes",
+          "does": "Adds the new areas and updates the prices. You can upload the file again with new prices."
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "route": "/company/permissions",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "Permissions",
+      "purpose": "You decide who can do what.",
+      "buttons": [
+        {
+          "label": "Branch staff tab",
+          "does": "Create shipments, cancel, confirm orders, follow requests, reply to complaints, view accounts, manage couriers, correct status, chats, partial delivery, postpone. (Default: create, confirm, requests, complaints, chats.)"
+        },
+        {
+          "label": "Courier tab",
+          "does": "Partial delivery, postpone, chats."
+        },
+        {
+          "label": "Merchant tab + pick the merchant",
+          "does": "For each merchant on its own: create shipments, cancel, chats, send requests, view accounts."
+        }
+      ]
+    },
+    {
+      "id": "company-settings",
+      "route": "/company/company-settings",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "Company settings",
+      "purpose": "The work rules of the company.",
+      "buttons": [
+        {
+          "label": "Confirm the order before pickup",
+          "does": "Merchant shipments first wait for a confirmation call (they show in \"Order confirmation\")."
+        },
+        {
+          "label": "Ask the customer for a code at delivery",
+          "does": "The courier cannot close \"Delivered\" without the customer code (4 digits, locked after wrong attempts)."
+        },
+        {
+          "label": "Ready WhatsApp message",
+          "does": "A text where you can use {name}, {serial} and {company}."
+        },
+        {
+          "label": "Phone and city + save",
+          "does": "The company details."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "route": "/{area}/activity",
+      "roles": [
+        "admin",
+        "company_owner"
+      ],
+      "title": "Activity log",
+      "purpose": "Everything important that happened: accounts, custody, settlements, shipment edits and corrections, wrong delivery codes, requests for another time.",
+      "buttons": [
+        {
+          "label": "Search the log",
+          "does": "Searches the events."
+        }
+      ]
+    },
+    {
+      "id": "my-subscription",
+      "route": "/company/my-subscription",
+      "roles": [
+        "company_owner"
+      ],
+      "title": "My subscription",
+      "purpose": "The company's subscription status: when it ends, the days left, and the shipment limit.",
+      "buttons": [
+        {
+          "label": "Request renewal",
+          "does": "Sends the request to platform support. The payment is made outside the app."
+        }
+      ]
+    },
+    {
+      "id": "companies",
+      "route": "/admin/companies",
+      "roles": [
+        "admin"
+      ],
+      "title": "Shipping companies",
+      "purpose": "All the companies on the platform and their performance.",
+      "buttons": [
+        {
+          "label": "New company",
+          "does": "The company name and the subscription length in months."
+        },
+        {
+          "label": "Status filter + tap a company",
+          "does": "Opens its details."
+        }
+      ]
+    },
+    {
+      "id": "company-detail",
+      "route": "/admin/companies/{id}",
+      "roles": [
+        "admin"
+      ],
+      "title": "Company details",
+      "purpose": "Managing one company.",
+      "buttons": [
+        {
+          "label": "Renew subscription",
+          "does": "Adds months."
+        },
+        {
+          "label": "Company is active",
+          "does": "If you turn it off all its accounts stop."
+        },
+        {
+          "label": "Monthly shipment limit",
+          "does": "Empty = no limit."
+        },
+        {
+          "label": "Features turned on",
+          "does": "Create shipments, order confirmation, chats, accounts, WhatsApp, OZOCompany merchants."
+        },
+        {
+          "label": "Company identity",
+          "does": "Short name (English), color, logo link, a tagline. They appear in the company app and its site."
+        },
+        {
+          "label": "Accounts / branches / performance 30 days",
+          "does": "Delivery rate, returns and rating."
+        }
+      ]
+    },
+    {
+      "id": "partnerships",
+      "route": "/admin/partnerships",
+      "roles": [
+        "admin"
+      ],
+      "title": "Partner companies",
+      "purpose": "Link two companies: (A) hands shipments to (B) who delivers them.",
+      "buttons": [
+        {
+          "label": "Link two companies",
+          "does": "Pick (A) who hands over and (B) who delivers. (A) becomes a merchant at (B), and (B)'s price to (A) is set from the \"Special prices\" of (A)'s merchant inside (B)."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "route": "/admin/subscriptions",
+      "roles": [
+        "admin"
+      ],
+      "title": "Subscriptions",
+      "purpose": "All the companies and the days left in their subscriptions.",
+      "buttons": [
+        {
+          "label": "Renew or change the limit",
+          "does": "Opens the company details."
+        }
+      ]
+    },
+    {
+      "id": "tracking",
+      "route": "/t/{token}",
+      "roles": [
+        "public"
+      ],
+      "title": "Shipment tracking (for the customer)",
+      "purpose": "A public page the customer opens from the link without signing in.",
+      "buttons": [
+        {
+          "label": "Shipment track",
+          "does": "Its status and movements."
+        },
+        {
+          "label": "Amount due + delivery code",
+          "does": "The customer gives it to the courier only at delivery."
+        },
+        {
+          "label": "I want another time",
+          "does": "Sends a postponement request to the shipping company."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "route": "/site",
+      "roles": [
+        "public"
+      ],
+      "title": "Company website (web)",
+      "purpose": "The public website of the company. Only the company name, color and logo, and it says \"powered by OZOCompany\".",
+      "buttons": [
+        {
+          "label": "Home / About us / Track a shipment / Shipping cycle / Contact us",
+          "does": "The sections of the page."
+        },
+        {
+          "label": "Track",
+          "does": "Type the shipment number printed on the waybill and see its status (without customer data)."
+        },
+        {
+          "label": "Call now",
+          "does": "Calls the company."
+        },
+        {
+          "label": "Control panel",
+          "does": "Opens the sign-in screen for the company people."
+        }
+      ]
+    }
+  ],
+  "tours": {
+    "merchant": [
+      {
+        "icon": "inventory",
+        "title": "Your shipments in one place",
+        "body": "On Home you see the numbers of the period you choose, and on Shipments you follow every shipment and its status step by step."
+      },
+      {
+        "icon": "add_box",
+        "title": "Register a new shipment",
+        "body": "Type the customer's details and pick the governorate and area from the search. The delivery price is worked out from your company's price list, you don't type it. You can also upload many shipments at once from Excel."
+      },
+      {
+        "icon": "notifications",
+        "title": "Know right away",
+        "body": "Turn on notifications from the Notifications page, and you get a message as soon as the shipment is picked up or delivered."
+      },
+      {
+        "icon": "help",
+        "title": "Need an explanation?",
+        "body": "On any page tap the ? sign at the top and you will find what every button on it does."
+      }
+    ],
+    "courier": [
+      {
+        "icon": "local_shipping",
+        "title": "Today's work",
+        "body": "Home shows what you will pick up from merchants, what you will deliver to customers, and the amount you hold from collections."
+      },
+      {
+        "icon": "qr_code_scanner",
+        "title": "Scan the waybill",
+        "body": "From Scan, point the camera at the printed QR to open the shipment and record the pickup or delivery in a second."
+      },
+      {
+        "icon": "task_alt",
+        "title": "Change the status with a tap",
+        "body": "Open the shipment and you find the buttons for its stage: picked up, out for delivery, delivered, failed, or postponed. The app only records and never moves money."
+      },
+      {
+        "icon": "help",
+        "title": "Need an explanation?",
+        "body": "On any page tap the ? sign at the top and you will find what every button on it does."
+      }
+    ],
+    "company_staff": [
+      {
+        "icon": "dashboard",
+        "title": "Your branch work",
+        "body": "Home gathers the numbers and the things that need attention: failed deliveries, requests and complaints."
+      },
+      {
+        "icon": "phone_in_talk",
+        "title": "Confirm the orders",
+        "body": "If the company turned on confirmation, merchant shipments wait for your call in Order confirmation before they move."
+      },
+      {
+        "icon": "alt_route",
+        "title": "Move the shipment",
+        "body": "Open the shipment and you find the buttons of its stage (warehouse, transfer, return, cancel). A button you do not see needs a permission from the company owner."
+      },
+      {
+        "icon": "help",
+        "title": "Need an explanation?",
+        "body": "On any page tap the ? sign at the top and you will find what every button on it does."
+      }
+    ],
+    "company_owner": [
+      {
+        "icon": "settings",
+        "title": "Set up your company",
+        "body": "Set the work up from Branches, Prices, Permissions and Company settings. You can import the areas and their prices from Excel."
+      },
+      {
+        "icon": "people",
+        "title": "Add your team and merchants",
+        "body": "From Accounts add staff and couriers, and from Merchants add your merchants. Each new account gets a temporary password and changes it at first sign-in."
+      },
+      {
+        "icon": "wallet",
+        "title": "Custody and settlement",
+        "body": "The app does not hold money, it only records: what couriers handed over, what is due to merchants, and expenses."
+      },
+      {
+        "icon": "help",
+        "title": "Need an explanation?",
+        "body": "On any page tap the ? sign at the top and you will find what every button on it does."
+      }
+    ],
+    "admin": [
+      {
+        "icon": "apartment",
+        "title": "Companies and subscriptions",
+        "body": "From Companies you see every company and open its owner account, and from Subscriptions you follow the periods."
+      },
+      {
+        "icon": "alt_route",
+        "title": "Assign new merchants",
+        "body": "New merchants arrive in Merchant assignment and you send them to the right company."
+      },
+      {
+        "icon": "edit_note",
+        "title": "Follow and edit",
+        "body": "You see all shipments and can edit any shipment when needed, but you do not create shipments. The company name and the merchant name are fixed."
+      },
+      {
+        "icon": "help",
+        "title": "Need an explanation?",
+        "body": "On any page tap the ? sign at the top and you will find what every button on it does."
+      }
+    ]
+  }
+}
