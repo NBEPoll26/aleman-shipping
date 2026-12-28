@@ -446,7 +446,8 @@
         }
       ],
       "tips": [
-        "If the numbers cover only the latest N shipments you will see a notice \"Numbers for the latest N shipments only\"."
+        "If the numbers cover only the latest N shipments you will see a notice \"Numbers for the latest N shipments only\".",
+        "Staff do not see transactions unless the company owner gives them the \"View transactions and profits\" permission on the Permissions page."
       ]
     },
     {
@@ -764,7 +765,7 @@
         }
       ],
       "tips": [
-        "You need the \"View accounts\" permission."
+        "Staff need the \"View transactions and profits\" permission from the company owner; otherwise this page is locked for them."
       ]
     },
     {
@@ -974,7 +975,7 @@
       "buttons": [
         {
           "label": "Branch staff tab",
-          "does": "Create shipments, cancel, confirm orders, follow requests, reply to complaints, view accounts, manage couriers, correct status, chats, partial delivery, postpone. (Default: create, confirm, requests, complaints, chats.)"
+          "does": "Create shipments, cancel, confirm orders, follow requests, reply to complaints, view transactions and profits, manage couriers, correct status, chats, partial delivery, postpone. (Default: create, confirm, requests, complaints, chats.)"
         },
         {
           "label": "Courier tab",
@@ -982,7 +983,7 @@
         },
         {
           "label": "Merchant tab + pick the merchant",
-          "does": "For each merchant on its own: create shipments, cancel, chats, send requests, view accounts."
+          "does": "For each merchant on its own: create shipments, cancel, chats, send requests, view transactions and profits."
         }
       ]
     },
