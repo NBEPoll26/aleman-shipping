@@ -85,7 +85,7 @@
         "merchant"
       ],
       "title": "Home (dashboard)",
-      "purpose": "A summary of the work in the period you choose, and the things that need your attention.",
+      "purpose": "A summary of the work in the period you choose, and the things that need your attention. It includes \"Where are my shipments?\": every status in its place along the shipment path (receiving, warehouse, delivery, delivered, returns).",
       "buttons": [
         {
           "label": "Period (today / 7 days / 30 days / 90 days)",
@@ -126,6 +126,10 @@
         {
           "label": "New shipment (+)",
           "does": "For merchants and the company: opens the create-shipment screen."
+        },
+        {
+          "label": "Where are my shipments?",
+          "does": "Tap any status to open its shipments. A zero count is dimmed but still shown."
         }
       ],
       "tips": [
@@ -203,6 +207,18 @@
         {
           "label": "Tap a shipment",
           "does": "Opens its details."
+        },
+        {
+          "label": "Select several shipments (long-press on mobile, checkboxes on web)",
+          "does": "A bar appears with change status for all and printing."
+        },
+        {
+          "label": "Change status",
+          "does": "Pick a status allowed for all the selected shipments together; the result tells you what changed and what did not and why. Delivery and failed delivery are done one by one."
+        },
+        {
+          "label": "Partnership (sent to a partner / from a partner)",
+          "does": "Shown when your company has partners."
         }
       ]
     },
@@ -296,7 +312,9 @@
         }
       ],
       "tips": [
-        "A store that does not exist is added as a new store for the merchant."
+        "A store that does not exist is added as a new store for the merchant.",
+        "A row without a governorate takes it from the area (Shubra = Cairo, Shubra El Kheima = Qalyubia) and is marked. If the area exists in several governorates you pick one.",
+        "\"Find governorates with AI\" is optional: only the address text is sent and a suggestion applies only when you tap it."
       ]
     },
     {
@@ -809,6 +827,29 @@
       ]
     },
     {
+      "id": "courier-watch",
+      "route": "/company/courier-watch",
+      "roles": [
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Courier follow-up",
+      "purpose": "Who holds which shipments right now, and who did which movement (scan or manual) and when. Read-only, no amounts.",
+      "buttons": [
+        {
+          "label": "Who holds what",
+          "does": "Each courier with the count of shipments by status. Tap to see their shipments and open any."
+        },
+        {
+          "label": "Movement log",
+          "does": "Every movement: the shipment, both statuses, who did it, their role and the time. Pick today, 7 or 30 days, and a person to filter by."
+        }
+      ],
+      "tips": [
+        "Couriers take shipments from the warehouse themselves (barcode scan); this screen lets you review who took what."
+      ]
+    },
+    {
       "id": "merchants",
       "route": "/{area}/merchants",
       "roles": [
@@ -962,6 +1003,43 @@
           "label": "Apply N changes",
           "does": "Adds the new areas and updates the prices. You can upload the file again with new prices."
         }
+      ]
+    },
+    {
+      "id": "partners",
+      "route": "/company/partners",
+      "roles": [
+        "company_owner",
+        "company_staff"
+      ],
+      "title": "Partner companies",
+      "purpose": "Companies that deliver governorates for you (or send you their shipments). Once a shipment is received from the merchant it goes to the partner on its own and stays under your name on the waybill.",
+      "buttons": [
+        {
+          "label": "Add a governorate",
+          "does": "Pick the governorate, its price for the customer (on the waybill) and the partner's share. You keep price minus share (e.g. 100: partner 60, you 40). Owner only."
+        },
+        {
+          "label": "Tap a governorate",
+          "does": "Edit the price or the partner's share."
+        },
+        {
+          "label": "Take governorate off the partner",
+          "does": "The governorate returns to your company without a partner."
+        },
+        {
+          "label": "Our shipments with them / Their shipments with us",
+          "does": "Opens the shipments list filtered to this partnership."
+        },
+        {
+          "label": "Call",
+          "does": "Calls the partner."
+        }
+      ],
+      "tips": [
+        "When a partner sends you shipments they appear as a merchant with their company name: you receive them and move them into the warehouse like any merchant.",
+        "Staff see the governorates without any money numbers.",
+        "The admin links two companies together."
       ]
     },
     {
