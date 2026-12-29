@@ -129,7 +129,7 @@
         },
         {
           "label": "Where are my shipments?",
-          "does": "Tap any status to open its shipments. A zero count is dimmed but still shown."
+          "does": "Tap any status to open its shipments page. Only statuses that have shipments are shown."
         }
       ],
       "tips": [
